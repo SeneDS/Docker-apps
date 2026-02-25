@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+
+  # =========================
+  # SPARK MASTER (image Apache officielle)
+  # =========================
+  spark_master:
+    image: apache/spark:3.5.1
+    container_name: spark_master
+    environment:
+      SPARK_MODE: master
+      SPARK_MASTER_HOST: spark_master
+      SPARK_MASTER_PORT: 7077
+      SPARK_MASTER_WEBUI_PORT: 8080
+    ports:
+      - "8085:8080"   # UI Spark
+      - "7077:7077"   # port master
+    volumes:
+      - ./spark-apps:/opt/spark-apps
+      - spark_data:/opt/spark-data
+
+# =========================
+# VOLUMES
+# =========================
+volumes:
+  spark_data:
