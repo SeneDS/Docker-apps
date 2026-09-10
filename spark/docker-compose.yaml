@@ -1,27 +1,39 @@
-version: "3.7"
-
 services:
-
-  # =========================
-  # SPARK MASTER (image Apache officielle)
-  # =========================
-  spark_master:
-    image: apache/spark:3.5.1
-    container_name: spark_master
+  spark:
+    image: apache/spark:3.5.0
+    container_name: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
     environment:
-      SPARK_MODE: master
-      SPARK_MASTER_HOST: spark_master
-      SPARK_MASTER_PORT: 7077
-      SPARK_MASTER_WEBUI_PORT: 8080
+      # apache/spark image ignores the Bitnami-style SPARK_MODE etc.
+      - SPARK_USER=spark
     ports:
-      - "8085:8080"   # UI Spark
-      - "7077:7077"   # port master
+      - "8085:8080"
+      - "7077:7077"
     volumes:
       - ./spark-apps:/opt/spark-apps
       - spark_data:/opt/spark-data
 
-# =========================
-# VOLUMES
-# =========================
+  spark-worker:
+    image: apache/spark:3.5.0
+    container_name: spark-worker
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment:
+      - SPARK_USER=spark
+      # memory/cores can also be set via SPARK_WORKER_MEMORY, SPARK_WORKER_CORES if supported
+      - SPARK_WORKER_MEMORY=1G
+      - SPARK_WORKER_CORES=1
+    depends_on:
+      - spark
+
+  client:
+    image: apache/spark:3.5.0
+    container_name: spark-client
+    depends_on:
+      - spark
+    volumes:
+      - ./spark-apps:/opt/spark-apps
+    working_dir: /opt/spark-apps
+    command: ["tail", "-f", "/dev/null"]
+
 volumes:
   spark_data:

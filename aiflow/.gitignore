@@ -1,0 +1,13 @@
+# ignore environment files
+.env*
+
+# airflow generated directories
+logs/
+
+# postgres data volume if accidentally created locally
+postgres-db-volume/
+
+# other temporary files
+**/__pycache__/
+**/*.pyc
+.vscode

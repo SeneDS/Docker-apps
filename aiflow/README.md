@@ -62,4 +62,9 @@ PostgreSQL. Il est destiné uniquement au développement local et aux essais.
 - **Organisez vos DAGs et plugins** dans leurs dossiers respectifs et évitez de
   gonfler le dépôt avec des binaires volumineux.
 
-Bonne configuration Airflow ! ☁️🛠️
+Bonne configuration Airflow ! 
+
+
+
+
+image de reserve: apache/airflow:3.0.2☁️🛠️

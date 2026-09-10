@@ -20,17 +20,17 @@ services:
     # SQL SERVER FOR RAW DATA
   sqlserver:
     platform: linux/amd64            # run x86 image via emulation on arm64
-    image: mcr.microsoft.com/mssql/server:2019-latest
+    image: mcr.microsoft.com/azure-sql-edge  #mcr.microsoft.com/mssql/server:2019-latest
     container_name: sqlserver
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_USER=${MSSQL_USER}
       - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
-      - MSSQL_PID=Developer
+ #     - MSSQL_PID=Developer
     ports:
       - "1433:1433"
     volumes:
-      - sqlserver_data:/var/opt/mssql/data
+      - sqlserver_data:/var/opt/mssql
     logging:
       options:
         max-size: "10m"
